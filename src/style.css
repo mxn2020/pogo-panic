@@ -1,0 +1,128 @@
+:root {
+  --brand-primary: #003eb5;
+  --brand-on-primary: #ffffff;
+  --brand-accent: #3fbf86;
+  --brand-on-accent: #121a2b;
+  --brand-bg: #f4f8fe;
+  --brand-surface: #ffffff;
+  --brand-text: #121a2b;
+  --brand-muted: #636975;
+  --brand-border: #dde1ea;
+  --brand-success: #15803d;
+  --brand-warning: #73630a;
+  --brand-danger: #b61537;
+  --brand-font-body: Inter, "Helvetica Neue", Arial, sans-serif;
+  color: var(--brand-text);
+  font-family: var(--brand-font-body);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  background: var(--brand-bg);
+  user-select: none;
+}
+
+#view {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#view canvas {
+  display: block;
+  touch-action: none;
+}
+
+#top, #hint, #result {
+  position: fixed;
+  z-index: 2;
+}
+
+#top {
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  pointer-events: none;
+}
+
+#top span {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 14px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+#hint {
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(92vw, 420px);
+  width: max-content;
+  text-align: center;
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: 0;
+  color: var(--brand-muted);
+  pointer-events: none;
+}
+
+#result {
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 320px);
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+#result[hidden] { display: none; }
+
+#result h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+#result p {
+  margin: 0 0 8px;
+  color: var(--brand-muted);
+}
+
+button {
+  font: inherit;
+  color: var(--brand-on-primary);
+  background: var(--brand-primary);
+  border: 0;
+  border-radius: 12px;
+  padding: 8px 12px;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+button.good {
+  background: var(--brand-success);
+}
+
+#result .new {
+  color: var(--brand-success);
+  font-weight: 700;
+}

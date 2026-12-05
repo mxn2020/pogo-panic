@@ -1,0 +1,12 @@
+{
+  "title": "Pogo Panic",
+  "hint": "Tap, click, or Space to start. Press again when it says Bounce. Steer with arrows, A/D, or hold a side.",
+  "now": "Bounce!",
+  "distance": "Distance",
+  "best": "Best",
+  "nice": "Nice bounce!",
+  "weak": "Soft bounce",
+  "over": "Run over",
+  "newBest": "New best!",
+  "restart": "Restart"
+}
