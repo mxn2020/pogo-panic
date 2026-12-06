@@ -1,12 +1,18 @@
 {
-  "title": "Pogo Panic",
-  "hint": "Tap, click, or Space to start. Press again when it says Bounce. Steer with arrows, A/D, or hold a side.",
-  "now": "Bounce!",
-  "distance": "Distance",
-  "best": "Best",
-  "nice": "Nice bounce!",
-  "weak": "Soft bounce",
-  "over": "Run over",
-  "newBest": "New best!",
-  "restart": "Restart"
+ "ui.title": "Pogo Panic",
+ "ui.how1": "Tap or press Space to launch.",
+ "ui.how2": "Press again just as you land, when it says Bounce, for a big jump.",
+ "ui.how3": "Steer left or right onto the next platform.",
+ "ui.hint": "Press when it says Bounce!",
+ "ui.distance": "Distance",
+ "ui.best": "Best",
+ "ui.nice": "Nice bounce!",
+ "ui.weak": "Soft bounce",
+ "ui.over": "Run over",
+ "ui.newBest": "New best!",
+ "ui.restart": "Restart",
+ "ui.start": "Start",
+ "ui.soundOn": "Sound on",
+ "ui.soundOff": "Sound off",
+ "ui.now": "Bounce!"
 }

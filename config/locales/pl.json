@@ -1,0 +1,18 @@
+{
+ "ui.title": "Pogo Panic",
+ "ui.how1": "Dotknij lub naciśnij spację, aby wystartować.",
+ "ui.how2": "Naciśnij ponownie przy lądowaniu, gdy pojawi się Odbij, aby skoczyć wysoko.",
+ "ui.how3": "Skręć w lewo lub w prawo na następną platformę.",
+ "ui.hint": "Naciśnij, gdy pojawi się Odbij!",
+ "ui.distance": "Dystans",
+ "ui.best": "Rekord",
+ "ui.nice": "Fajne odbicie!",
+ "ui.weak": "Słabe odbicie",
+ "ui.over": "Koniec biegu",
+ "ui.newBest": "Nowy rekord!",
+ "ui.restart": "Od nowa",
+ "ui.start": "Start",
+ "ui.soundOn": "Dźwięk włączony",
+ "ui.soundOff": "Dźwięk wyłączony",
+ "ui.now": "Odbij!"
+}

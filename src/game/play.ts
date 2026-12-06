@@ -6,6 +6,7 @@ import { Field } from "./field";
 import { clamp } from "./math";
 import { Stick } from "./stick";
 import type { Hooks } from "./hooks";
+import { sfx } from "../audio/tones";
 
 type Phase = "ready" | "run" | "dead";
 
@@ -20,6 +21,7 @@ export class Play extends Phaser.Scene {
   private banner = "";
   private bannerUntil = 0;
   private lock = 0;
+  paused = false;
 
   constructor(hooks: Hooks) {
     super("play");
@@ -41,7 +43,7 @@ export class Play extends Phaser.Scene {
   }
 
   update(time: number, delta: number): void {
-    if (document.hidden) {
+    if (document.hidden || this.paused) {
       return;
     }
     const dt = Math.min(0.033, delta / 1000);
@@ -82,6 +84,8 @@ export class Play extends Phaser.Scene {
       this.phase = "run";
       this.body.vy = -tune.timedBounce;
       this.mark(copy.nice);
+      sfx.big();
+      this.hooks.onStart();
     }
     this.hooks.onDistance(0, this.liveNote());
   }
@@ -96,9 +100,11 @@ export class Play extends Phaser.Scene {
       this.actor.squash();
       if (timed) {
         this.mark(copy.nice);
+        sfx.big();
         this.cameras.main.shake(70, 0.003);
       } else {
         this.mark(copy.weak);
+        sfx.soft();
       }
     }
     this.actor.place(this.body.x, this.body.y);
@@ -115,6 +121,7 @@ export class Play extends Phaser.Scene {
       this.lock = this.time.now + 450;
       this.body.y = this.cameras.main.scrollY + tune.worldHeight - 30;
       this.actor.place(this.body.x, this.body.y);
+      sfx.fall();
       this.hooks.onEnd(distance);
     }
   }
@@ -151,9 +158,6 @@ export class Play extends Phaser.Scene {
     if (this.time.now < this.bannerUntil) {
       return this.banner;
     }
-    if (this.phase === "ready") {
-      return copy.hint;
-    }
     return "";
   }
 
@@ -177,6 +181,6 @@ export class Play extends Phaser.Scene {
     this.actor.setLean(0);
     this.actor.recover(1);
     this.hooks.onReady();
-    this.hooks.onDistance(0, copy.hint);
+    this.hooks.onDistance(0, "");
   }
 }

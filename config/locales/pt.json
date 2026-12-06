@@ -1,0 +1,18 @@
+{
+ "ui.title": "Pogo Panic",
+ "ui.how1": "Toque ou pressione Espaço para lançar.",
+ "ui.how2": "Pressione de novo ao aterrar, quando disser Salto, para um grande pulo.",
+ "ui.how3": "Vire à esquerda ou à direita para a próxima plataforma.",
+ "ui.hint": "Pressione quando disser Salto!",
+ "ui.distance": "Distância",
+ "ui.best": "Melhor",
+ "ui.nice": "Belo salto!",
+ "ui.weak": "Salto fraco",
+ "ui.over": "Fim da corrida",
+ "ui.newBest": "Novo recorde!",
+ "ui.restart": "Reiniciar",
+ "ui.start": "Começar",
+ "ui.soundOn": "Som ligado",
+ "ui.soundOff": "Som desligado",
+ "ui.now": "Salto!"
+}

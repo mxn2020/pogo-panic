@@ -3,7 +3,9 @@ import type { Hooks } from "./hooks";
 import { Play } from "./play";
 import { tune } from "../sim/config";
 
-export function startGame(hooks: Hooks): Phaser.Game {
+export function startGame(hooks: Hooks): { game: Phaser.Game; play: Play } {
+  const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+  tune.worldWidth = Math.round(Math.min(1440, Math.max(360, tune.worldHeight * aspect)));
   const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent: hooks.view,
@@ -24,5 +26,5 @@ export function startGame(hooks: Hooks): Phaser.Game {
   });
   const play = new Play(hooks);
   game.scene.add("play", play, true);
-  return game;
+  return { game, play };
 }

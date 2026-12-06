@@ -1,0 +1,18 @@
+{
+ "ui.title": "Pogo Panic",
+ "ui.how1": "Tik of druk op spatie om te lanceren.",
+ "ui.how2": "Druk nog eens vlak voor de landing, als er Stuiter staat, voor een grote sprong.",
+ "ui.how3": "Stuur naar links of rechts naar het volgende platform.",
+ "ui.hint": "Druk als er Stuiter staat!",
+ "ui.distance": "Afstand",
+ "ui.best": "Beste",
+ "ui.nice": "Mooie stuiter!",
+ "ui.weak": "Zachte stuiter",
+ "ui.over": "Run voorbij",
+ "ui.newBest": "Nieuw record!",
+ "ui.restart": "Opnieuw",
+ "ui.start": "Start",
+ "ui.soundOn": "Geluid aan",
+ "ui.soundOff": "Geluid uit",
+ "ui.now": "Stuiter!"
+}

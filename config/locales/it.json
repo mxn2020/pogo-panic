@@ -1,0 +1,18 @@
+{
+ "ui.title": "Pogo Panic",
+ "ui.how1": "Tocca o premi Spazio per partire.",
+ "ui.how2": "Premi di nuovo all'atterraggio, quando compare Rimbalzo, per un grande salto.",
+ "ui.how3": "Sterza a sinistra o a destra verso la piattaforma successiva.",
+ "ui.hint": "Premi quando compare Rimbalzo!",
+ "ui.distance": "Distanza",
+ "ui.best": "Record",
+ "ui.nice": "Bel rimbalzo!",
+ "ui.weak": "Rimbalzo debole",
+ "ui.over": "Corsa finita",
+ "ui.newBest": "Nuovo record!",
+ "ui.restart": "Ricomincia",
+ "ui.start": "Inizia",
+ "ui.soundOn": "Audio attivo",
+ "ui.soundOff": "Audio disattivato",
+ "ui.now": "Rimbalzo!"
+}

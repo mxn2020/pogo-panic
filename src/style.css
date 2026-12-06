@@ -115,7 +115,7 @@ button {
   border-radius: 12px;
   padding: 8px 12px;
   min-height: 44px;
-  min-width: 44px;
+  min-width: 44px; padding: 0 10px; font-size: 13px !important;
 }
 
 button.good {
@@ -126,3 +126,9 @@ button.good {
   color: var(--brand-success);
   font-weight: 700;
 }
+
+#top .mute { color: var(--brand-text); pointer-events: auto; margin-left: auto; min-width: 44px; padding: 0 10px; font-size: 13px !important; min-height: 40px; border-radius: 12px; border: 1px solid var(--brand-border); background: var(--brand-surface); font-size: 18px; }
+#card { position: fixed; z-index: 5; left: 50%; top: 22%; transform: translateX(-50%); width: min(340px, 88vw); background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: 14px; padding: 14px 16px; box-shadow: 0 8px 28px #0003; }
+#card h2 { margin: 0 0 6px; font-size: 20px; }
+#card ol { margin: 0 0 12px; padding-inline-start: 20px; font-size: 14px; line-height: 1.4; }
+#card button { width: 100%; min-height: 46px; border: 0; border-radius: 10px; background: var(--brand-primary); color: var(--brand-on-primary); font-size: 16px; font-weight: 600; }

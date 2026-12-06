@@ -1,0 +1,18 @@
+{
+ "ui.title": "Pogo Panic",
+ "ui.how1": "Touchez ou appuyez sur Espace pour lancer.",
+ "ui.how2": "Appuyez à nouveau à l'atterrissage, quand Rebond s'affiche, pour un grand saut.",
+ "ui.how3": "Dirigez à gauche ou à droite vers la plateforme suivante.",
+ "ui.hint": "Appuyez quand Rebond s'affiche !",
+ "ui.distance": "Distance",
+ "ui.best": "Record",
+ "ui.nice": "Beau rebond !",
+ "ui.weak": "Rebond mou",
+ "ui.over": "Partie finie",
+ "ui.newBest": "Nouveau record !",
+ "ui.restart": "Rejouer",
+ "ui.start": "Démarrer",
+ "ui.soundOn": "Son activé",
+ "ui.soundOff": "Son coupé",
+ "ui.now": "Rebond !"
+}

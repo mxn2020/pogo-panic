@@ -1,0 +1,18 @@
+{
+ "ui.title": "Pogo Panic",
+ "ui.how1": "Başlatmak için dokun veya Boşluk tuşuna bas.",
+ "ui.how2": "İnerken Zıpla yazınca tekrar bas, büyük bir zıplama yap.",
+ "ui.how3": "Sonraki platforma sola veya sağa yönlen.",
+ "ui.hint": "Zıpla yazınca bas!",
+ "ui.distance": "Mesafe",
+ "ui.best": "En iyi",
+ "ui.nice": "Güzel zıplama!",
+ "ui.weak": "Yumuşak zıplama",
+ "ui.over": "Oyun bitti",
+ "ui.newBest": "Yeni rekor!",
+ "ui.restart": "Yeniden başla",
+ "ui.start": "Başla",
+ "ui.soundOn": "Ses açık",
+ "ui.soundOff": "Ses kapalı",
+ "ui.now": "Zıpla!"
+}

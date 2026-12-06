@@ -1,0 +1,18 @@
+{
+ "ui.title": "Pogo Panic",
+ "ui.how1": "Tippe oder drücke die Leertaste zum Start.",
+ "ui.how2": "Drücke beim Landen noch einmal, wenn Sprung steht, für einen großen Satz.",
+ "ui.how3": "Lenke nach links oder rechts auf die nächste Plattform.",
+ "ui.hint": "Drücke bei Sprung!",
+ "ui.distance": "Distanz",
+ "ui.best": "Beste",
+ "ui.nice": "Toller Sprung!",
+ "ui.weak": "Sanfter Sprung",
+ "ui.over": "Lauf vorbei",
+ "ui.newBest": "Neuer Rekord!",
+ "ui.restart": "Neustart",
+ "ui.start": "Start",
+ "ui.soundOn": "Ton an",
+ "ui.soundOff": "Ton aus",
+ "ui.now": "Sprung!"
+}

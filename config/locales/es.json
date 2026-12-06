@@ -1,0 +1,18 @@
+{
+ "ui.title": "Pogo Panic",
+ "ui.how1": "Toca o pulsa Espacio para lanzar.",
+ "ui.how2": "Pulsa de nuevo al aterrizar, cuando diga Rebote, para un gran salto.",
+ "ui.how3": "Dirige a izquierda o derecha hacia la siguiente plataforma.",
+ "ui.hint": "¡Pulsa cuando diga Rebote!",
+ "ui.distance": "Distancia",
+ "ui.best": "Mejor",
+ "ui.nice": "¡Buen rebote!",
+ "ui.weak": "Rebote suave",
+ "ui.over": "Fin de la partida",
+ "ui.newBest": "¡Nuevo récord!",
+ "ui.restart": "Reiniciar",
+ "ui.start": "Empezar",
+ "ui.soundOn": "Sonido activado",
+ "ui.soundOff": "Sonido desactivado",
+ "ui.now": "¡Rebote!"
+}

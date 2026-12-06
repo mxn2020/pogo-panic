@@ -1,4 +1,5 @@
 import { copy } from "../sim/config";
+import { isMuted, setMuted, sfx } from "../audio/tones";
 
 export class Hud {
   private readonly distance: HTMLSpanElement;
@@ -7,6 +8,9 @@ export class Hud {
   private readonly result: HTMLElement;
   private readonly blurb: HTMLParagraphElement;
   private restartFn: (() => void) | null = null;
+  private hintUntil = 0;
+  private readonly card: HTMLElement;
+  readonly mute: HTMLButtonElement;
 
   constructor() {
     const top = document.querySelector("#top");
@@ -21,7 +25,24 @@ export class Hud {
     title.textContent = copy.title;
     this.distance = document.createElement("span");
     this.best = document.createElement("span");
-    top.append(title, this.distance, this.best);
+    this.mute = document.createElement("button");
+    this.mute.type = "button";
+    this.mute.className = "mute";
+    this.mute.addEventListener("click", () => { setMuted(!isMuted()); this.paintMute(); sfx.click(); });
+    top.append(title, this.distance, this.best, this.mute);
+    this.card = document.createElement("div");
+    this.card.id = "card";
+    const ch = document.createElement("h2");
+    ch.textContent = copy.title;
+    const list = document.createElement("ol");
+    for (const k of ["how1", "how2", "how3"]) { const li = document.createElement("li"); li.textContent = copy[k]!; list.append(li); }
+    const go = document.createElement("button");
+    go.type = "button";
+    go.textContent = copy.start;
+    go.addEventListener("click", () => { this.card.hidden = true; sfx.click(); });
+    this.card.append(ch, list, go);
+    document.body.append(this.card);
+    this.paintMute();
     const heading = document.createElement("h2");
     heading.textContent = copy.over;
     this.blurb = document.createElement("p");
@@ -34,7 +55,19 @@ export class Hud {
       }
     });
     result.append(heading, this.blurb, button);
-    this.setRun(0, 0, copy.hint);
+    this.setRun(0, 0, "");
+  }
+
+  private paintMute(): void {
+    this.mute.textContent = isMuted() ? copy.soundOff! : copy.soundOn!;
+    this.mute.setAttribute("aria-label", isMuted() ? copy.soundOff : copy.soundOn);
+  }
+
+  /** The how-to pill: shows for about 5 seconds, then hides. */
+  hint5(text: string): void {
+    this.hintUntil = performance.now() + 5000;
+    this.hint.hidden = false;
+    this.hint.textContent = text;
   }
 
   onRestart(fn: () => void): void {
@@ -44,6 +77,9 @@ export class Hud {
   setRun(distance: number, best: number, note: string): void {
     this.distance.textContent = `${copy.distance} ${distance}`;
     this.best.textContent = `${copy.best} ${best}`;
+    if (note.length === 0 && performance.now() < this.hintUntil) {
+      return;
+    }
     if (note.length > 0) {
       this.hint.hidden = false;
       this.hint.textContent = note;
