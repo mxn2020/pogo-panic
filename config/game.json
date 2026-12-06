@@ -11,6 +11,8 @@
   "platformMaxW": 170,
   "platformH": 16,
   "reach": 138,
+  "crumbleHits": 12,
+  "crumbleFade": 0.6,
   "worldWidth": 480,
   "worldHeight": 800,
   "originY": 620,

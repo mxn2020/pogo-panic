@@ -21,7 +21,7 @@ function run(bot: Bot, seed: number): { dist: number; secs: number } {
   const r = rng(seed), g = () => (r() + r() + r() - 1.5) * 1.6;
   const slabs: Slab[] = [];
   let nextY = tune.originY, prevC = W / 2, count = 0;
-  const add = (x: number, y: number, w: number) => slabs.push({ x, y, w } as Slab);
+  const add = (x: number, y: number, w: number) => slabs.push({ x, y, w, hits: 0, broken: false } as Slab);
   add((W - 200) / 2, tune.originY, 200);
   const grow = (scroll: number) => { while (nextY > scroll - 420) {
     const t = clamp((tune.originY - nextY) / tune.rampDist, 0, 1); count++;
@@ -68,10 +68,10 @@ function run(bot: Bot, seed: number): { dist: number; secs: number } {
   return { dist: Math.floor(tune.originY - body.minY), secs: 90 };
 }
 
-console.log("bot      reach500 reach1500 reach3000  alive60s  medianDist");
+console.log("bot      reach500 reach1500 reach3000  alive60s  medianDist  alive30s  medSecs");
 for (const bot of BOTS) {
   const res = Array.from({ length: N }, (_, i) => run(bot, 1000 + i));
   const pct = (f: (x: { dist: number; secs: number }) => boolean) => Math.round((100 * res.filter(f).length) / N);
   const med = res.map((x) => x.dist).sort((a, b) => a - b)[N >> 1];
-  console.log(bot.name.padEnd(8), String(pct((x) => x.dist >= 500)).padStart(7), String(pct((x) => x.dist >= 1500)).padStart(9), String(pct((x) => x.dist >= 3000)).padStart(9), String(pct((x) => x.secs >= 60)).padStart(9), String(med).padStart(11));
+  console.log(bot.name.padEnd(8), String(pct((x) => x.dist >= 500)).padStart(7), String(pct((x) => x.dist >= 1500)).padStart(9), String(pct((x) => x.dist >= 3000)).padStart(9), String(pct((x) => x.secs >= 60)).padStart(9), String(med).padStart(11), String(pct((x) => x.secs >= 30)).padStart(9), res.map((x) => x.secs).sort((a, b) => a - b)[N >> 1].toFixed(1).padStart(8));
 }

@@ -6,6 +6,9 @@ export interface Slab {
   x: number;
   y: number;
   w: number;
+  /** Landings so far; the slab crumbles at tune.crumbleHits so camping in one spot cannot last. */
+  hits: number;
+  broken: boolean;
   gfx: Phaser.GameObjects.Rectangle;
   lip: Phaser.GameObjects.Rectangle;
 }
@@ -88,6 +91,23 @@ export class Field {
     const lip = this.scene.add.rectangle(x + width / 2, y + h - 3, width, 6, edge);
     gfx.setDepth(1);
     lip.setDepth(2);
-    this.slabs.push({ x, y, w: width, gfx, lip });
+    this.slabs.push({ x, y, w: width, hits: 0, broken: false, gfx, lip });
+  }
+
+  /** Fades worn slabs and drops the ones that crumbled. */
+  sweep(): void {
+    const keep: Slab[] = [];
+    for (const slab of this.slabs) {
+      if (slab.broken) {
+        slab.gfx.destroy();
+        slab.lip.destroy();
+        continue;
+      }
+      const alpha = 1 - this.tune.crumbleFade * (slab.hits / this.tune.crumbleHits);
+      slab.gfx.setAlpha(alpha);
+      slab.lip.setAlpha(alpha);
+      keep.push(slab);
+    }
+    this.slabs = keep;
   }
 }

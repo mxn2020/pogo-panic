@@ -41,7 +41,7 @@ export function tryLand(body: Body, prevY: number, slabs: Slab[], timed: boolean
   for (const slab of slabs) {
     const within = body.x >= slab.x && body.x <= slab.x + slab.w;
     const crossed = prevY <= slab.y && body.y >= slab.y;
-    if (within && crossed) {
+    if (within && crossed && !slab.broken) {
       if (hit === null || slab.y < hit.y) {
         hit = slab;
       }
@@ -51,6 +51,10 @@ export function tryLand(body: Body, prevY: number, slabs: Slab[], timed: boolean
     return false;
   }
   body.y = hit.y;
+  hit.hits += 1;
+  if (hit.hits >= tune.crumbleHits) {
+    hit.broken = true;
+  }
   if (timed) {
     body.vy = -tune.timedBounce;
   } else {

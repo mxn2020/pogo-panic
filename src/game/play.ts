@@ -112,6 +112,7 @@ export class Play extends Phaser.Scene {
     this.prompt(time);
     this.follow();
     this.field.grow(this.cameras.main.scrollY);
+    this.field.sweep();
     this.field.cull(this.cameras.main.scrollY, tune.worldHeight);
     const distance = this.distance();
     this.hooks.onDistance(distance, this.liveNote());
